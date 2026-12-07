@@ -22,6 +22,9 @@ final class SavedCode {
     var isFavorite: Bool = false
     /// Sent to the Apple Watch (the watch button), separate from favorites.
     var onWatch: Bool = false
+    /// Shown on the Home Screen widget (the widget button), separate from favorites
+    /// and the Apple Watch. New in 1.2; codes saved before start off the widget.
+    var onWidget: Bool = false
     /// Show the kind's icon in the middle of the code.
     var showIcon: Bool = false
     /// Saved from the Scan tab (exactly as scanned).

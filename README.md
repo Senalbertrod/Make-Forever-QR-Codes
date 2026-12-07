@@ -23,6 +23,7 @@ Most QR services make "dynamic" codes that point to their own server, and the co
 - **English and Spanish:** the whole app, on iPhone, iPad and Apple Watch, switches to Spanish by itself when the device is set to Spanish
 
 - **Scan tab:** scan with the camera or from a photo. It shows what's inside before anything opens, with the website name in a clear font so look-alike letters stand out. Buttons to open, or add to Contacts or Calendar. Save to My Codes only if you want
+- **Home Screen widget (1.2):** tap the widget button on a code to add it. The widget shows the names; tap one to show its QR code, and Back to return to the list. Small, medium and large on iPhone, plus extra large on iPad, on the Home Screen and the widget page. When your iPhone or iPad is locked it shows nothing, not even the names, until you unlock with Face ID, Touch ID or your passcode
 - **Join Wi-Fi with one tap:** scan a Wi-Fi code and tap **Join Network**. Your iPhone or iPad asks once, then joins, no copying or pasting. Works the same on iPhone, iPad and iPhone Duo (closed, open, or half-closed with the result on the right page). If it can't connect, it says so, and Copy Password and Copy Network Name are still there to join by hand in Settings
 
 ## Privacy
@@ -31,10 +32,9 @@ Everything runs on the device. No account, no analytics, no network calls. The c
 
 ## Coming next
 
-**1.2: shortcuts to your codes**
+**Later: more shortcuts to your codes**
 
 - A "Make Forever QR Code" action in the Share menu (Safari and other apps)
-- Home Screen and Lock Screen widget with a favorite code
 - Siri and Shortcuts ("Show my Wi-Fi code"), plus the Action button and Control Center
 
 ## Requirements
@@ -52,6 +52,7 @@ Everything runs on the device. No account, no analytics, no network calls. The c
 
 | Version | What's new |
 | --- | --- |
+| 1.2 | New Home Screen widget: tap the new widget button on any code to add it. The widget lists your codes by name; tap one to show it, ready to scan. When your iPhone or iPad is locked, the widget hides everything, even the names. Codes you already saved stay exactly the same; the widget starts empty until you add codes to it. |
 | 1.1 | Make Forever QR now speaks Spanish: it switches by itself when your iPhone, iPad or Apple Watch is set to Spanish. Codes you already saved stay exactly the same. |
 | 1.0 | First App Store release. Includes one-tap Join Network for scanned Wi-Fi codes on iPhone, iPad and iPhone Duo. Printing works: one large code, a code with a caption, or a sheet of small codes, in three sizes, or save a PDF for a print shop. |
 

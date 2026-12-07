@@ -321,7 +321,7 @@ struct MyCodesView: View {
     }
 }
 
-/// Swipe (or hold) a code to favorite or delete it.
+/// Swipe (or hold) a code to favorite or delete it. Hold also adds it to the widget.
 private struct RowActions: ViewModifier {
     let code: SavedCode
     @Binding var codeToDelete: SavedCode?
@@ -346,6 +346,10 @@ private struct RowActions: ViewModifier {
                 Button(code.isFavorite ? "Unfavorite" : "Favorite",
                        systemImage: code.isFavorite ? "star.slash" : "star") {
                     code.isFavorite.toggle()
+                }
+                Button(code.onWidget ? "Remove from Widget" : "Add to Widget",
+                       systemImage: code.onWidget ? "widget.small" : "widget.small.badge.plus") {
+                    code.onWidget.toggle()
                 }
                 Button("Delete", systemImage: "trash", role: .destructive) {
                     codeToDelete = code
@@ -433,6 +437,10 @@ private struct CodeRow: View {
                     if code.onWatch {
                         Image(systemName: "applewatch").font(.caption).foregroundStyle(.green)
                             .accessibilityLabel("On Apple Watch")
+                    }
+                    if code.onWidget {
+                        Image(systemName: "widget.small").font(.caption).foregroundStyle(.blue)
+                            .accessibilityLabel("On Widget")
                     }
                 }
                 Label(code.type.title, systemImage: code.type.symbol)

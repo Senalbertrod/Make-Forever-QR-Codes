@@ -82,6 +82,14 @@ struct CodeDetailView: View {
         .navigationTitle(code.name)
         .navigationBarTitleDisplayMode(.inline)
         .toolbar {
+            // The Home Screen widget: always shown, on iPhone and iPad.
+            ToolbarItem(placement: .topBarTrailing) {
+                Button(code.onWidget ? "Remove from Widget" : "Add to Widget",
+                       systemImage: code.onWidget ? "widget.small" : "widget.small.badge.plus") {
+                    code.onWidget.toggle()
+                }
+                .tint(code.onWidget ? .blue : .primary)
+            }
             // Only when an Apple Watch is paired with this iPhone.
             if hasWatch {
                 ToolbarItem(placement: .topBarTrailing) {
