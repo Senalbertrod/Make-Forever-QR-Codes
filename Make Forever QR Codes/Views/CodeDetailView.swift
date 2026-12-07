@@ -226,6 +226,10 @@ struct CodeDetailView: View {
                              backgroundHex: code.backgroundHex, showIcon: code.showIcon,
                              isScanned: code.isScanned)
         modelContext.insert(copy)
+        // Saved right away, so the new code gets its lasting ID now. My Codes
+        // remembers the open code by that ID; saving later changed it and the
+        // open code vanished ("Pick a code") on the next change, like the star.
+        try? modelContext.save()
     }
 }
 

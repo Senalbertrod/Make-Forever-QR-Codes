@@ -285,6 +285,10 @@ struct ScanResultView: View {
         let newCode = SavedCode(name: finalName, type: code.savedType, payload: code.raw.trimmed,
                                 fields: code.savedFields, isScanned: true)
         modelContext.insert(newCode)
+        // Saved right away, so the new code gets its lasting ID now. My Codes
+        // remembers the open code by that ID; saving later changed it and the
+        // open code vanished ("Pick a code") on the next change, like the star.
+        try? modelContext.save()
         saved = true
     }
 }
