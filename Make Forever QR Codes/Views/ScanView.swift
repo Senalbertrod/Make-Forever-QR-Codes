@@ -177,7 +177,7 @@ struct ScanView: View {
     @ViewBuilder
     private var camera: some View {
         if !DataScannerViewController.isSupported {
-            unavailable("Camera scanning isn't available on this device",
+            unavailable("Camera scanning isn't available on this \(Device.name)",
                         symbol: "camera.metering.unknown",
                         text: "You can still scan from a photo or screenshot.")
         } else {

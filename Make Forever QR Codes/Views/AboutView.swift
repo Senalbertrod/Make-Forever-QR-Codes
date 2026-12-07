@@ -15,7 +15,7 @@ struct AboutView: View {
             List {
                 Section("How it works") {
                     InfoRow(symbol: "infinity", title: "Codes never expire",
-                            text: "The information is saved on your device. No server sits in between, so nobody can switch your code off.")
+                            text: "The information is saved on your \(Device.name). No server sits in between, so nobody can switch your code off.")
                     InfoRow(symbol: "printer", title: "Print it, it's yours",
                             text: "Printed codes keep working forever. To stop using one, throw away the paper.")
                     InfoRow(symbol: "trash", title: "Deleting",
@@ -31,7 +31,7 @@ struct AboutView: View {
                 }
                 Section {
                     InfoRow(symbol: "lock.shield", title: "Nothing leaves your \(Device.name)",
-                            text: "No account, no ads, no tracking. Your codes are saved only on this device.")
+                            text: "No account, no ads, no tracking. Your codes are saved only on this \(Device.name).")
                 } header: {
                     Text("Privacy")
                 } footer: {

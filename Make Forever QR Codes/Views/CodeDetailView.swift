@@ -168,7 +168,7 @@ struct CodeDetailView: View {
         VStack(spacing: 4) {
             Label(code.type.title, systemImage: code.type.symbol)
                 .foregroundStyle(.secondary)
-            Text("When scanned: \(code.type.scanResult.lowercased()).")
+            Text("When scanned: \(code.type.scanResultInSentence).")
                 .font(.footnote)
                 .foregroundStyle(.secondary)
         }

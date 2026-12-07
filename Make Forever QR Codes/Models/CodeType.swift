@@ -59,6 +59,18 @@ enum CodeType: String, CaseIterable, Identifiable, Codable {
         }
     }
 
+    /// What happens when scanned, written to sit mid-sentence ("When scanned: …").
+    /// Only the first letter goes small, so names like Wi-Fi and Maps stay right.
+    var scanResultInSentence: String {
+        scanResult.prefix(1).lowercased() + scanResult.dropFirst()
+    }
+
+    /// The kind's name, written to sit mid-sentence ("a small link icon").
+    /// Wi-Fi is a name, so it keeps its capitals.
+    var titleInSentence: String {
+        self == .wifi ? title : title.lowercased()
+    }
+
     // MARK: - Building the text inside the code
 
     /// The text stored in the QR code, or nil if a required field is empty.

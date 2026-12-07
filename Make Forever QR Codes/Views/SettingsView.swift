@@ -27,7 +27,7 @@ struct SettingsView: View {
 
                 // Keep this section last.
                 Section("App") {
-                    LabeledContent("Version", value: Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? "1.0")
+                    LabeledContent("Version", value: versionAndBuild)
                 }
             }
             .navigationTitle("Settings")
@@ -38,5 +38,13 @@ struct SettingsView: View {
                 }
             }
         }
+    }
+
+    /// The version with the build number after it, like "1.2 (5)".
+    private var versionAndBuild: String {
+        let info = Bundle.main.infoDictionary
+        let version = info?["CFBundleShortVersionString"] as? String ?? "1.0"
+        guard let build = info?["CFBundleVersion"] as? String else { return version }
+        return "\(version) (\(build))"
     }
 }

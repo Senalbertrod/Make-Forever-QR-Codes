@@ -252,12 +252,12 @@
         }
       }
     },
-    "Camera scanning isn't available on this device" : {
+    "Camera scanning isn't available on this %@" : {
       "localizations" : {
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "El escaneo con la cámara no está disponible en este dispositivo"
+            "value" : "El escaneo con la cámara no está disponible en este %@"
           }
         }
       }
@@ -1130,12 +1130,12 @@
         }
       }
     },
-    "No account, no ads, no tracking. Your codes are saved only on this device." : {
+    "No account, no ads, no tracking. Your codes are saved only on this %@." : {
       "localizations" : {
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Sin cuenta, sin anuncios, sin rastreo. Tus códigos se guardan solo en este dispositivo."
+            "value" : "Sin cuenta, sin anuncios, sin rastreo. Tus códigos se guardan solo en este %@."
           }
         }
       }
@@ -2037,12 +2037,12 @@
         }
       }
     },
-    "The information is saved on your device. No server sits in between, so nobody can switch your code off." : {
+    "The information is saved on your %@. No server sits in between, so nobody can switch your code off." : {
       "localizations" : {
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "La información se guarda en tu dispositivo. No hay ningún servidor en medio, así que nadie puede desactivar tu código."
+            "value" : "La información se guarda en tu %@. No hay ningún servidor en medio, así que nadie puede desactivar tu código."
           }
         }
       }

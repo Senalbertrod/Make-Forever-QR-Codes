@@ -70,7 +70,7 @@ struct CodeEditorView: View {
                             .frame(width: fold.rightWidth)
                     }
                 }
-                .background(Color(.systemGroupedBackground))
+                .fullPageGroupedBackground()
             } else if sideways {
                 // iPad sideways: the code on the left, the settings on the right,
                 // on one page: both sides move together when you scroll.
@@ -82,7 +82,7 @@ struct CodeEditorView: View {
                             .frame(maxWidth: .infinity)
                     }
                 }
-                .background(Color(.systemGroupedBackground))
+                .fullPageGroupedBackground()
             } else {
                 Form {
                     Section {
@@ -151,7 +151,7 @@ struct CodeEditorView: View {
 
     private var previewNotes: some View {
         VStack(alignment: .leading, spacing: 4) {
-            Text("When scanned: \(type.scanResult.lowercased()).")
+            Text("When scanned: \(type.scanResultInSentence).")
             if tooLong {
                 Text("Too much text for one QR code. Make it shorter.")
                     .foregroundStyle(.red)
@@ -173,7 +173,7 @@ struct CodeEditorView: View {
         Section {
             Toggle("Icon in the middle", isOn: dd.showIcon)
         } footer: {
-            Text("Adds a small \(type.title.lowercased()) icon. The code still scans, it just gets a little denser.")
+            Text("Adds a small \(type.titleInSentence) icon. The code still scans, it just gets a little denser.")
         }
 
         Section {
@@ -399,5 +399,15 @@ struct CodeFormSections: View {
                     .lineLimit(2...6)
             }
         }
+    }
+}
+
+private extension View {
+    /// The gray page color behind the whole screen, all the way to the bottom,
+    /// even when the content is shorter than the screen (a big iPad turned
+    /// sideways used to show plain white under the settings).
+    func fullPageGroupedBackground() -> some View {
+        frame(maxWidth: .infinity, maxHeight: .infinity)
+            .background(Color(.systemGroupedBackground).ignoresSafeArea())
     }
 }
