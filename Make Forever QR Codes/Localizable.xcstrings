@@ -202,6 +202,26 @@
         }
       }
     },
+    "Automatic" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Automático"
+          }
+        }
+      }
+    },
+    "Automatic follows the light or dark setting of your %@." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Automático sigue el modo claro u oscuro de tu %@."
+          }
+        }
+      }
+    },
     "Back to black and white" : {
       "localizations" : {
         "es" : {
@@ -1007,16 +1027,6 @@
         }
       }
     },
-    "Match Device" : {
-      "localizations" : {
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Igual que el dispositivo"
-          }
-        }
-      }
-    },
     "Medium (4 in / 10 cm)" : {
       "localizations" : {
         "es" : {
@@ -1380,6 +1390,16 @@
         }
       }
     },
+    "Opens the App Store to write a review." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Abre la App Store para escribir una reseña."
+          }
+        }
+      }
+    },
     "Opens the profile" : {
       "localizations" : {
         "es" : {
@@ -1631,6 +1651,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Código QR"
+          }
+        }
+      }
+    },
+    "Rate Make Forever QR" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Califica Make Forever QR"
           }
         }
       }

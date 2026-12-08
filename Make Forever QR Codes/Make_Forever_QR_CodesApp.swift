@@ -37,7 +37,7 @@ struct Make_Forever_QR_CodesApp: App {
         WindowGroup {
             ContentView()
                 // Set on the window itself, so open screens (like Settings)
-                // switch right away, and Match Device switches back correctly.
+                // switch right away, and Automatic switches back correctly.
                 .onChange(of: appearance, initial: true) {
                     appearance.apply()
                 }

@@ -2,7 +2,8 @@
 //  Appearance.swift
 //  Make Forever QR Codes
 //
-//  Light or dark look for the app. "Match Device" follows the iPhone's setting.
+//  Light or dark look for the app. "Automatic" follows the iPhone's or iPad's setting.
+//  (Saved as "device", like before, so people keep their choice.)
 //
 
 import SwiftUI
@@ -14,7 +15,7 @@ enum Appearance: String, CaseIterable, Identifiable {
 
     var title: String {
         switch self {
-        case .device: String(localized: "Match Device")
+        case .device: String(localized: "Automatic")
         case .light: String(localized: "Light")
         case .dark: String(localized: "Dark")
         }

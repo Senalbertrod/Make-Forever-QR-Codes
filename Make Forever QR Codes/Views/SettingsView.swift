@@ -15,7 +15,7 @@ struct SettingsView: View {
     var body: some View {
         NavigationStack {
             List {
-                Section("Appearance") {
+                Section {
                     Picker("Appearance", selection: $appearance) {
                         ForEach(Appearance.allCases) { Text($0.title).tag($0) }
                     }
@@ -23,10 +23,19 @@ struct SettingsView: View {
                     .labelsHidden()
                     // Switch right away, including this open screen.
                     .onChange(of: appearance) { appearance.apply() }
+                } header: {
+                    Text("Appearance")
+                } footer: {
+                    Text("Automatic follows the light or dark setting of your \(Device.name).")
                 }
 
                 // Keep this section last.
                 Section("App") {
+                    // Always here. Opens the App Store's "write a review" page.
+                    Link(destination: Self.reviewURL) {
+                        Label("Rate Make Forever QR", systemImage: "star")
+                    }
+                    .accessibilityHint("Opens the App Store to write a review.")
                     LabeledContent("Version", value: versionAndBuild)
                 }
             }
@@ -39,6 +48,9 @@ struct SettingsView: View {
             }
         }
     }
+
+    /// The App Store's page for writing a review of Make Forever QR.
+    private static let reviewURL = URL(string: "https://apps.apple.com/app/id6828174976?action=write-review")!
 
     /// The version with the build number after it, like "1.2 (5)".
     private var versionAndBuild: String {

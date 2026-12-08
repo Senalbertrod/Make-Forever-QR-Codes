@@ -9,6 +9,7 @@
 
 import SwiftUI
 import SwiftData
+import StoreKit
 
 struct ContentView: View {
     @State private var selection = 0
@@ -26,6 +27,8 @@ struct ContentView: View {
     /// The kinds' order chosen with Arrange in My Codes (the widget uses it too).
     @AppStorage("typeOrder") private var typeOrderRaw = ""
     @Environment(\.scenePhase) private var scenePhase
+    /// Apple's rating box (see ReviewPrompt).
+    @Environment(\.requestReview) private var requestReview
 
     /// Changes whenever anything the watch shows changes.
     private var watchSignature: String {
@@ -44,6 +47,20 @@ struct ContentView: View {
             .joined(separator: "\n")
     }
 
+    /// Right after a code is made and saved: the Make screen has closed and
+    /// My Codes shows the new code. Waits a moment so that's finished, and
+    /// asks only if you're still there with the app open (no sheet is open
+    /// then, and you're not typing, scanning, printing or sharing).
+    private func askForRatingAfterSave() {
+        guard ReviewPrompt.shouldAsk else { return }
+        Task {
+            try? await Task.sleep(for: .seconds(1.5))
+            guard selection == 2, scenePhase == .active, ReviewPrompt.shouldAsk else { return }
+            ReviewPrompt.markAsked()
+            requestReview()
+        }
+    }
+
     var body: some View {
         // The layout is decided once, here, for every screen (see WideLayout.swift).
         ScreenLayoutReader {
@@ -52,7 +69,10 @@ struct ContentView: View {
                 selection = tab
             })) {
                 Tab("Make", systemImage: "qrcode", value: 0) {
-                    MakeView(onSaved: { selection = 2 })
+                    MakeView(onSaved: {
+                        selection = 2
+                        askForRatingAfterSave()
+                    })
                         .environment(\.horizontalSizeClass, sizeClass)
                 }
                 Tab("Scan", systemImage: "qrcode.viewfinder", value: 1) {

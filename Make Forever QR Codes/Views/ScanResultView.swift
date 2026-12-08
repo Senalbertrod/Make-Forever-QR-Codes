@@ -289,6 +289,7 @@ struct ScanResultView: View {
         // remembers the open code by that ID; saving later changed it and the
         // open code vanished ("Pick a code") on the next change, like the star.
         try? modelContext.save()
+        ReviewPrompt.noteSaved(codesInMyCodes: (try? modelContext.fetchCount(FetchDescriptor<SavedCode>())) ?? 0)
         saved = true
     }
 }
